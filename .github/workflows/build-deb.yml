@@ -16,7 +16,7 @@ jobs:
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
 
       - name: Build rootless deb
-        run: gmake package THEOS_PACKAGE_SCHEME=rootless FINALPACKAGE=1
+        run: gmake package THEOS_PACKAGE_SCHEME=rootless FINALPACKAGE=1 GO_EASY_ON_ME=1 ADDITIONAL_CFLAGS=-Wno-c23-extensions
 
       - uses: actions/upload-artifact@v4
         with:
